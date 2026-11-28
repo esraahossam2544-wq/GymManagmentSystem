@@ -14,8 +14,14 @@ namespace GymManagmentSystem.Configuration
                 .WithMany(x => x.PlanSubscription)
                 .HasForeignKey(x => x.PlanId)
                 .OnDelete(DeleteBehavior.Restrict);
-            builder.HasKey(x => x.Member);
+
+
+            //builder.HasKey(x => x.Member);
+
+
             builder.Property(x => x.CreatedAt).HasDefaultValueSql("GetDate()");
+
+
             builder.HasOne(x => x.Member)
                 .WithMany(x => x.MemberSubscriptions)
                 .HasForeignKey(x => x.MemberId)

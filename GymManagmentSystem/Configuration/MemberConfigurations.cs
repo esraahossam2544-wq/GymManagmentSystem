@@ -11,6 +11,7 @@ namespace GymManagmentSystem.Configuration
             builder.Property(x => x.CreatedAt).HasDefaultValueSql("GETDATE()")
                  .HasColumnName("JoinDate");
             base.Configure(builder); 
+
         }
     }
 }
