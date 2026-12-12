@@ -1,6 +1,7 @@
 ﻿using GymManagmentSystem.Contexts;
 using GymManagmentSystem.Models.Entities;
 using GymManagmentSystem.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
 namespace GymManagmentSystem.Repositories.Classes
@@ -14,7 +15,7 @@ namespace GymManagmentSystem.Repositories.Classes
         }
         public async Task<bool> AnyAsync(Expression<Func<Membership, bool>> expression, CancellationToken ct = default)
         {
-            return awaitdbContext.
+            return await dbContext.Memberships.AnyAsync( expression,ct);
         }
     }
 }
