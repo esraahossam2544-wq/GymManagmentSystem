@@ -4,25 +4,29 @@ using GymManagmentSystem.Repositories.Interfaces;
 using GymManagmentSystem.Models.Entities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using GymManagmentSystem.ViewModels;
 
 namespace GymManagmentSystem.Controllers
 {
-    public class PlanController: Controller 
-        private readonly IPlanRepository planRepo= new PlanRebository();
+    public class PlanController: Controller
     {
+        private readonly IPlanRepository planRepo = new PlanRepository();
+
+        public object planRebo { get; private set; }
+
         public PlanController (IPlanRepository planRepo)
         {
             this.planRepo = planRepo;
         }
         public async Task <IActionResult>Index()
         {
-            var plans = await planRepo.GetAllAsync();
+            var plans = await planRepo.GetAllPlansAsync();
             return View(plans);
         }
-    public async Task<IActionResult>Edit(int id,CancellationToken ct=default)
+        public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
 
     {
-        var plan= await planRebo.GetByIdAsync(id, ct);
+            var plan = await planRebo.(id, ct);
         if(plan is null|| !plan.IsActive)
         {
             return NotFound();

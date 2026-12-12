@@ -5,11 +5,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace GymManagmentSystem.Repositories
 {
-    public class PlanRebository : IPlanRepository
+    public class PlanRepository : IPlanRepository
     {
-        public PlanRebository(GymDbContext dbContext)
+        private readonly GymDbContext dbContext;
+
+        public PlanRepository()
         {
-           this.dbContext = dbContext;
+        }
+
+        public PlanRepository(GymDbContext dbContext)
+        {
+            this.dbContext = dbContext;
         }
 
 
@@ -20,7 +26,7 @@ namespace GymManagmentSystem.Repositories
 
         public async Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default)
         {
-            return await dbContext.Plans.AsNoTracking().FirstAsync([id], cancellationToken:ct);
+            return await dbContext.Plans.FindAsync([id], cancellationToken:ct);
         }
     }
 }
